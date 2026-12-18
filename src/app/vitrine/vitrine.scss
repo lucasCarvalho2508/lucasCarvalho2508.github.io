@@ -1,0 +1,175 @@
+// Tema azul elegante, tela limpa, celular primeiro.
+$azul-escuro: #0a2e5c;
+$azul: #14509e;
+$azul-claro: #dbeafe;
+$texto: #10233f;
+$suave: #4b6076;
+$branco: #fff;
+$gradiente-azul: linear-gradient(135deg, #1d6fd1 0%, $azul 45%, $azul-escuro 100%);
+$gradiente-azul-suave: linear-gradient(135deg, #eaf3fe, $azul-claro);
+
+.pagina {
+  max-width: 68rem;
+  margin: 0 auto;
+  padding: 1.25rem 1rem 2.5rem;
+  display: grid;
+  gap: 2.25rem;
+}
+
+.topo {
+  text-align: center;
+  padding: 2.25rem 1rem 2rem;
+  border-radius: 1.4rem;
+  background: $gradiente-azul;
+  box-shadow: 0 1rem 2.25rem rgb(10 46 92 / 28%);
+  display: grid;
+  justify-items: center;
+  gap: 0.6rem;
+
+  .avatar {
+    width: 5.5rem;
+    height: 5.5rem;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 2rem;
+    font-weight: 700;
+    color: $branco;
+    background: linear-gradient(145deg, rgb(255 255 255 / 28%), rgb(255 255 255 / 8%));
+    border: 2px solid rgb(255 255 255 / 55%);
+    box-shadow: 0 0.75rem 1.75rem rgb(10 46 92 / 30%);
+  }
+
+  h1 { margin: 0.4rem 0 0; font-size: clamp(1.9rem, 6vw, 2.8rem); color: $branco; }
+  .cargo { margin: 0; font-weight: 600; color: $azul-claro; font-size: clamp(1rem, 3.5vw, 1.2rem); }
+  .frase { margin: 0; max-width: 38rem; color: rgb(255 255 255 / 88%); line-height: 1.55; }
+}
+
+.acoes-topo, .acoes { display: flex; flex-wrap: wrap; gap: 0.6rem; justify-content: center; }
+.acoes-topo {
+  margin-top: 0.5rem;
+  .botao { border-color: rgb(255 255 255 / 65%); }
+  .botao.destaque { background: linear-gradient(135deg, #fff, $azul-claro); color: $azul-escuro; }
+  .botao.em-breve { border-color: rgb(255 255 255 / 45%); color: rgb(255 255 255 / 80%); }
+}
+.acoes { justify-content: flex-start; margin-top: auto; }
+
+.botao {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.65rem 1.15rem;
+  border-radius: 999px;
+  border: 1.5px solid $azul;
+  color: $azul-escuro;
+  background: $branco;
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-decoration: none;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+
+  &:hover { transform: translateY(-1px); box-shadow: 0 0.4rem 1rem rgb(10 46 92 / 18%); }
+  &.destaque { background: $gradiente-azul; border-color: transparent; color: $branco; }
+  &.em-breve {
+    border-style: dashed;
+    border-color: #9db8d6;
+    color: $suave;
+    background: transparent;
+    cursor: default;
+    &:hover { transform: none; box-shadow: none; }
+  }
+}
+
+h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  color: $azul-escuro;
+  font-size: 1.45rem;
+  margin: 0 0 0.9rem;
+  padding-bottom: 0.45rem;
+  border-bottom: 3px solid transparent;
+  border-image: $gradiente-azul 1;
+}
+.nota { color: $suave; margin: -0.4rem 0 1rem; }
+
+.formacao {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.7rem;
+
+  li {
+    background: $branco;
+    border: 1px solid $azul-claro;
+    border-left: 5px solid $azul;
+    border-radius: 0.8rem;
+    padding: 0.85rem 1rem;
+    display: grid;
+    gap: 0.15rem;
+  }
+  .tipo { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: $azul; }
+  .instituicao { color: $suave; }
+}
+
+.grade {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: 1fr;
+  @media (min-width: 42rem) { grid-template-columns: 1fr 1fr; }
+}
+
+.card {
+  background: $branco;
+  border: 1px solid $azul-claro;
+  border-radius: 1rem;
+  padding: 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  box-shadow: 0 0.35rem 1.1rem rgb(10 46 92 / 7%);
+
+  h3 { margin: 0; color: $azul-escuro; font-size: 1.15rem; display: flex; align-items: center; gap: 0.6rem; }
+  .icone-card {
+    display: grid; place-items: center; flex: none;
+    width: 2.3rem; height: 2.3rem; border-radius: 0.7rem;
+    color: $branco; background: $gradiente-azul; font-size: 1.15rem;
+    box-shadow: 0 0.35rem 0.8rem rgb(10 46 92 / 25%);
+  }
+  p { margin: 0; color: $suave; line-height: 1.55; }
+  .card-topo { display: flex; align-items: flex-start; justify-content: space-between; gap: 0.6rem; }
+  .selo {
+    flex: none;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: $azul-escuro;
+    background: $gradiente-azul-suave;
+    border-radius: 999px;
+    padding: 0.22rem 0.65rem;
+  }
+}
+
+.tags {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+
+  li {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: $azul;
+    border: 1px solid $azul-claro;
+    border-radius: 999px;
+    padding: 0.18rem 0.6rem;
+  }
+}
+
+footer { text-align: center; color: $suave; font-size: 0.9rem; }
+
+@media (min-width: 42rem) {
+  .formacao { grid-template-columns: 1fr 1fr; }
+}

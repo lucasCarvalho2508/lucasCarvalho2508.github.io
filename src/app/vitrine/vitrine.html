@@ -1,0 +1,78 @@
+<main class="pagina">
+  <header class="topo">
+    <div class="avatar" aria-hidden="true">{{ perfil.iniciais }}</div>
+    <h1>{{ perfil.nome }}</h1>
+    <p class="cargo">{{ perfil.cargo }}</p>
+    <p class="frase">{{ perfil.frase }}</p>
+    <nav class="acoes-topo" aria-label="Links do Lucas">
+      <a class="botao destaque" [href]="perfil.github" target="_blank" rel="noopener"><app-icone nome="github" /> GitHub</a>
+      @if (perfil.linkedin) {
+        <a class="botao" [href]="perfil.linkedin" target="_blank" rel="noopener"><app-icone nome="linkedin" /> LinkedIn</a>
+      } @else {
+        <span class="botao em-breve" title="Link em breve"><app-icone nome="linkedin" /> LinkedIn · em breve</span>
+      }
+      @if (perfil.curriculoPdf) {
+        <a class="botao" [href]="perfil.curriculoPdf" target="_blank" rel="noopener"><app-icone nome="pdf" /> Currículo PDF</a>
+      } @else {
+        <span class="botao em-breve" title="PDF em breve"><app-icone nome="pdf" /> Currículo PDF · em breve</span>
+      }
+    </nav>
+  </header>
+
+  <section aria-labelledby="titulo-formacao">
+    <h2 id="titulo-formacao"><app-icone nome="formacao" /> Formação</h2>
+    <ul class="formacao">
+      @for (item of formacao; track item.curso) {
+        <li>
+          <span class="tipo">{{ item.tipo }}</span>
+          <strong>{{ item.curso }}</strong>
+          <span class="instituicao">{{ item.instituicao }}</span>
+        </li>
+      }
+    </ul>
+  </section>
+
+  @for (categoria of categorias; track categoria.id) {
+  <section [attr.aria-labelledby]="'titulo-' + categoria.id">
+    <h2 [id]="'titulo-' + categoria.id"><app-icone [nome]="categoria.icone" /> {{ categoria.titulo }}</h2>
+    <p class="nota">{{ categoria.nota }}</p>
+    <div class="grade">
+      @for (projeto of categoria.projetos; track projeto.nome) {
+        <article class="card">
+          <div class="card-topo">
+            <h3><span class="icone-card"><app-icone [nome]="projeto.icone" /></span>{{ projeto.nome }}</h3>
+            @if (projeto.selo) {
+              <span class="selo">{{ projeto.selo }}</span>
+            }
+          </div>
+          <p>{{ projeto.descricao }}</p>
+          <ul class="tags" aria-label="Tecnologias">
+            @for (tag of projeto.tags; track tag) {
+              <li>{{ tag }}</li>
+            }
+          </ul>
+          <div class="acoes">
+            @for (botao of projeto.botoes; track botao.rotulo) {
+              @if (botao.url) {
+                <a
+                  class="botao"
+                  [class.destaque]="botao.destaque"
+                  [href]="botao.url"
+                  target="_blank"
+                  rel="noopener"
+                >@if (botao.icone) {<app-icone [nome]="botao.icone" />} {{ botao.rotulo }}</a>
+              } @else {
+                <span class="botao em-breve" title="Em breve">@if (botao.icone) {<app-icone [nome]="botao.icone" />} {{ botao.rotulo }}@if (botao.sufixo !== '') { · {{ botao.sufixo ?? 'em breve' }}}</span>
+              }
+            }
+          </div>
+        </article>
+      }
+    </div>
+  </section>
+  }
+
+  <footer>
+    <p>{{ perfil.nome }} · {{ ano }} · Feito com Angular — o código desta página também é portfólio.</p>
+  </footer>
+</main>
